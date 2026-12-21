@@ -1,0 +1,6 @@
+{
+  "name": "Bản đồ Khảo sát",
+  "description": "Ứng dụng GIS khảo sát thực địa, đo đạc trắc địa và định vị đối tượng xung quanh cơ sở chăn nuôi (QLCN-CCCNTYTPHCM).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

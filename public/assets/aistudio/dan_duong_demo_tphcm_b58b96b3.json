@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "dataMode": "simulation",
+  "crs": "WGS84",
+  "notice": "Dữ liệu giả lập đặt gần khu vực TP.HCM để kiểm thử giao diện. Không đại diện đường đi, giới hạn tốc độ hay điểm cảnh báo thực tế.",
+  "units": {
+    "distance": "m",
+    "duration": "s",
+    "speed": "km/h"
+  },
+  "routes": [
+    {
+      "id": "route-a",
+      "name": "Tuyến A · Khu trung tâm mô phỏng",
+      "destination": "Điểm cuối A (giả lập)",
+      "travelMode": "driving",
+      "totalDistanceM": 870,
+      "geometry": [
+        {
+          "lat": 10.775,
+          "lng": 106.698,
+          "offsetM": 0
+        },
+        {
+          "lat": 10.775,
+          "lng": 106.7003,
+          "offsetM": 251
+        },
+        {
+          "lat": 10.7772,
+          "lng": 106.7003,
+          "offsetM": 496
+        },
+        {
+          "lat": 10.7772,
+          "lng": 106.7024,
+          "offsetM": 725
+        },
+        {
+          "lat": 10.7759,
+          "lng": 106.7024,
+          "offsetM": 870
+        }
+      ],
+      "maneuvers": [
+        {
+          "id": "route-a-step-1",
+          "atOffsetM": 0,
+          "type": "start",
+          "instruction": "Bắt đầu chạy thử"
+        },
+        {
+          "id": "route-a-step-2",
+          "atOffsetM": 251,
+          "type": "turn_left",
+          "instruction": "Rẽ trái tại mốc tiếp theo"
+        },
+        {
+          "id": "route-a-step-3",
+          "atOffsetM": 496,
+          "type": "turn_right",
+          "instruction": "Rẽ phải tại mốc tiếp theo"
+        },
+        {
+          "id": "route-a-step-4",
+          "atOffsetM": 725,
+          "type": "turn_right",
+          "instruction": "Rẽ phải tại mốc tiếp theo"
+        },
+        {
+          "id": "route-a-step-5",
+          "atOffsetM": 870,
+          "type": "arrive",
+          "instruction": "Đã đến đích mô phỏng"
+        }
+      ],
+      "speedSegments": [
+        {
+          "fromOffsetM": 0,
+          "toOffsetM": 496,
+          "limitKmh": 30
+        },
+        {
+          "fromOffsetM": 496,
+          "toOffsetM": 870,
+          "limitKmh": 40
+        }
+      ],
+      "alerts": [
+        {
+          "id": "route-a-alert-01",
+          "type": "demo_slow_zone",
+          "triggerOffsetM": 216,
+          "pointOffsetM": 251,
+          "message": "Mô phỏng: sắp đến đoạn cần giảm tốc."
+        }
+      ]
+    },
+    {
+      "id": "route-b",
+      "name": "Tuyến B · Ven sông mô phỏng",
+      "destination": "Điểm cuối B (giả lập)",
+      "travelMode": "driving",
+      "totalDistanceM": 541,
+      "geometry": [
+        {
+          "lat": 10.787,
+          "lng": 106.711,
+          "offsetM": 0
+        },
+        {
+          "lat": 10.785,
+          "lng": 106.711,
+          "offsetM": 222
+        },
+        {
+          "lat": 10.785,
+          "lng": 106.713,
+          "offsetM": 441
+        },
+        {
+          "lat": 10.7841,
+          "lng": 106.713,
+          "offsetM": 541
+        }
+      ],
+      "maneuvers": [
+        {
+          "id": "route-b-step-1",
+          "atOffsetM": 0,
+          "type": "start",
+          "instruction": "Bắt đầu chạy thử"
+        },
+        {
+          "id": "route-b-step-2",
+          "atOffsetM": 222,
+          "type": "turn_left",
+          "instruction": "Rẽ trái tại mốc tiếp theo"
+        },
+        {
+          "id": "route-b-step-3",
+          "atOffsetM": 441,
+          "type": "turn_right",
+          "instruction": "Rẽ phải tại mốc tiếp theo"
+        },
+        {
+          "id": "route-b-step-4",
+          "atOffsetM": 541,
+          "type": "arrive",
+          "instruction": "Đã đến đích mô phỏng"
+        }
+      ],
+      "speedSegments": [
+        {
+          "fromOffsetM": 0,
+          "toOffsetM": 441,
+          "limitKmh": 25
+        },
+        {
+          "fromOffsetM": 441,
+          "toOffsetM": 541,
+          "limitKmh": 35
+        }
+      ],
+      "alerts": [
+        {
+          "id": "route-b-alert-01",
+          "type": "demo_slow_zone",
+          "triggerOffsetM": 187,
+          "pointOffsetM": 222,
+          "message": "Mô phỏng: sắp đến đoạn cần giảm tốc."
+        }
+      ]
+    }
+  ],
+  "testCases": [
+    {
+      "id": "route-progress",
+      "routeId": "route-a",
+      "actions": [
+        {
+          "action": "start"
+        },
+        {
+          "action": "advanceToOffset",
+          "offsetM": 215
+        },
+        {
+          "action": "advanceToOffset",
+          "offsetM": 217
+        },
+        {
+          "action": "advanceToOffset",
+          "offsetM": 220
+        },
+        {
+          "action": "advanceToOffset",
+          "offsetM": 870
+        }
+      ],
+      "expected": {
+        "state": "Arrived",
+        "alertsEmittedById": {
+          "route-a-alert-01": 1
+        },
+        "arrivedEvents": 1
+      }
+    },
+    {
+      "id": "pause-resume",
+      "routeId": "route-b",
+      "actions": [
+        {
+          "action": "start"
+        },
+        {
+          "action": "setSpeed",
+          "speedKmh": 18
+        },
+        {
+          "action": "tick",
+          "seconds": 10
+        },
+        {
+          "action": "pause"
+        },
+        {
+          "action": "tick",
+          "seconds": 20
+        },
+        {
+          "action": "resume"
+        },
+        {
+          "action": "tick",
+          "seconds": 10
+        }
+      ],
+      "expected": {
+        "state": "Running",
+        "offsetM": 100
+      }
+    },
+    {
+      "id": "overspeed-demo",
+      "routeId": "route-b",
+      "actions": [
+        {
+          "action": "start"
+        },
+        {
+          "action": "setSpeed",
+          "speedKmh": 32
+        },
+        {
+          "action": "tick",
+          "seconds": 2
+        }
+      ],
+      "expected": {
+        "state": "Running",
+        "simulatedLimitKmh": 25,
+        "isOverSpeed": true
+      }
+    },
+    {
+      "id": "off-route-demo",
+      "routeId": "route-a",
+      "actions": [
+        {
+          "action": "start"
+        },
+        {
+          "action": "advanceToOffset",
+          "offsetM": 95
+        },
+        {
+          "action": "simulateOffRoute"
+        }
+      ],
+      "expected": {
+        "state": "OffRoute",
+        "offsetM": 95,
+        "guidanceSuspended": true
+      }
+    }
+  ]
+}
